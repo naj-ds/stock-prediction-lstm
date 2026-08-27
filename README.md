@@ -58,7 +58,7 @@ stock_prediction_project/
 
 ```bash
 # 1. Cloner le repo
-git clone https://github.com/<ton-user>/stock-prediction-lstm.git
+git clone https://github.com/naj-ds/stock-prediction-lstm.git
 cd stock-prediction-lstm
 
 # 2. Créer un environnement virtuel
