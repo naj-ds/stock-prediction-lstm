@@ -1,0 +1,26 @@
+<!-- prediction/home.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home</title>
+</head>
+<body>
+    <h1>Welcome to the Stock Prediction App</h1>
+    
+    <p>Click the button below to make stock predictions:</p>
+    
+    <!-- Use a loop to iterate over form fields -->
+    <form method="post" action="{% url 'predict_stock' %}">
+        {% csrf_token %}
+        {% for field in form %}
+            <label for="{{ field.id_for_label }}">{{ field.label_tag }}</label>
+            {{ field }}
+            <br>
+        {% endfor %}
+        <button type="submit">Predict Stock</button>
+    </form>
+
+</body>
+</html>

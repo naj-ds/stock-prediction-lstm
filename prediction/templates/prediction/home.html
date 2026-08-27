@@ -1,0 +1,22 @@
+<!-- prediction/home.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home</title>
+</head>
+<body>
+    <h1>Welcome to the Stock Prediction App</h1>
+    
+    <p>Click the button below to make stock predictions:</p>
+    
+<!-- prediction/home.html -->
+    <form method="post" action="{% url 'predict_stock' %}">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Predict Stock</button>
+    </form>
+
+</body>
+</html>
