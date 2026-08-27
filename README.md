@@ -75,29 +75,12 @@ python manage.py migrate
 python manage.py runserver
 ```
 
-Rends-toi ensuite sur `http://127.0.0.1:8000/` pour utiliser l'application.
-
 ## 📊 Utilisation
 
 1. Ouvre la page d'accueil.
 2. Renseigne les champs du formulaire : date, prix d'ouverture, plus haut, plus bas, clôture, clôture ajustée, volume, sentiment agrégé.
 3. Clique sur **Predict Stock**.
 4. La prédiction du prochain cours de clôture s'affiche.
-
-## ⚠️ Limitations connues
-
-- **Scaler non persisté** : la normalisation/dénormalisation utilise un `MinMaxScaler` recréé à chaque prédiction plutôt que le scaler original utilisé à l'entraînement. La prédiction affichée est donc une approximation. Correction recommandée : sauvegarder le scaler d'entraînement (`scaler_apple.joblib`) et le recharger dans `predict_next_days()`.
-- **Une seule ligne en entrée** : le formulaire ne permet de saisir qu'une seule observation, alors que le modèle attend une séquence de 15 jours. En conditions réelles, il faudrait alimenter le modèle avec un historique complet (ex. via une API de données boursières) plutôt qu'une saisie manuelle.
-- **`aggregated_sentiment`** : ce champ est présent dans le formulaire mais son mode de calcul (analyse de sentiment sur quelles sources ? quelle échelle ?) n'est pas documenté dans le code actuel.
-- **Pas de jeu de test / métriques publiées** : le repo ne contient pas encore d'évaluation chiffrée (RMSE, MAE, R²) du modèle sur un jeu de test — à ajouter pour crédibiliser les résultats.
-- **`DEBUG = True`** dans `settings.py` : à désactiver et à sortir la `SECRET_KEY` dans une variable d'environnement avant tout déploiement.
-
-## 🔮 Améliorations possibles
-
-- Brancher une API boursière (Yahoo Finance, Alpha Vantage) pour récupérer automatiquement les 15 derniers jours au lieu d'une saisie manuelle.
-- Ajouter un graphique (Chart.js / Plotly) comparant valeurs réelles vs. prédites.
-- Publier le notebook d'entraînement du LSTM (données, features, hyperparamètres, courbes de loss) pour la transparence.
-- Ajouter des tests unitaires sur `preprocess_data` et `predict_next_days`.
 
 ## 📄 Licence
 
